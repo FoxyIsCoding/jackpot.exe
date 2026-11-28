@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b4a2updehpw63"]
+
+[ext_resource type="PackedScene" uid="uid://66yty5rop2mo" path="res://scenes/DesktopIcon.tscn" id="1_o5qli"]
+
+[node name="Control" type="Control" unique_id=2021158362]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="wallpaper" type="ColorRect" parent="." unique_id=1825953553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11978357, 0.11422088, 0.17262337, 1)
+
+[node name="DesktopIcon2" parent="." unique_id=853850180 instance=ExtResource("1_o5qli")]
+layout_mode = 1
+offset_left = 716.0
+offset_top = 217.0
+offset_right = -484.0
+offset_bottom = -413.0
+
+[node name="DesktopIcon" parent="." unique_id=613374286 instance=ExtResource("1_o5qli")]
+layout_mode = 1
+offset_left = 482.0
+offset_top = 301.0
+offset_right = -718.0
+offset_bottom = -329.0
+
+[node name="DesktopIcon3" parent="." unique_id=703519089 instance=ExtResource("1_o5qli")]
+layout_mode = 1

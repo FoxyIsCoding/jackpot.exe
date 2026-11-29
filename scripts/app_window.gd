@@ -13,12 +13,18 @@ signal closed
 @onready var close_button: Button = $CloseButton
 @onready var content: Control = $Content
 
+@export var max_hp := 100.0
+var hp := 100.0
+
 var dragging := false
 var grab_offset := Vector2.ZERO
 
 func _ready() -> void:
 	size = frame.texture.get_size()
 	title_label.text = title_text
+	
+	add_to_group("windows")
+	hp = max_hp
 
 	for b in [minimize_button, close_button]:
 		b.self_modulate.a = 0.3 if show_hitboxes else 0.0
@@ -36,6 +42,12 @@ func set_app(node: Control) -> void:
 func _close() -> void:
 	closed.emit()
 	queue_free()
+
+func take_damage(amount: float) -> void:
+	hp -= amount
+	modulate = Color.WHITE.lerp(Color(1.0, 0.35, 0.5), 1.0 - clampf(hp / max_hp, 0.0, 1.0))
+	if hp <= 0.0:
+		_close()
 
 func _on_drag_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton \

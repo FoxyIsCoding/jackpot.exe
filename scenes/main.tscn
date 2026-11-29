@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://12qpbhuoypys" path="res://scenes/apps/BrowserPage.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://s3utkejmbnbj" path="res://scenes/AppWindow.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://duiy0pr768px" path="res://scenes/slot.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://ynkxhwv8d4y1" path="res://scenes/apps/NotepadPage.tscn" id="6_tipki"]
+[ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="7_o6xl0"]
 
 [sub_resource type="SystemFont" id="SystemFont_tefeu"]
 font_names = PackedStringArray("Dungeon Mode")
@@ -22,6 +24,7 @@ virus_scene = ExtResource("2_sugp2")
 icon_scene = ExtResource("1_o5qli")
 window_scene = ExtResource("4_tbgi4")
 browser_page_scene = ExtResource("4_jyhfs")
+notepad_page_scene = ExtResource("6_tipki")
 metadata/_edit_use_anchors_ = true
 
 [node name="wallpaper" type="ColorRect" parent="." unique_id=1825953553]
@@ -77,6 +80,17 @@ theme_override_font_sizes/font_size = 55
 text = "$12"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=600920718]
+layout_mode = 0
+anchor_left = 0.8539063
+anchor_top = 0.91944444
+anchor_right = 0.9875
+anchor_bottom = 0.9777778
+theme = ExtResource("7_o6xl0")
+value = 69.0
+rounded = true
 metadata/_edit_use_anchors_ = true
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

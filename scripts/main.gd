@@ -13,6 +13,7 @@ extends Control
 @export_category("App Windows")
 @export var window_scene: PackedScene
 @export var browser_page_scene: PackedScene
+@export var notepad_page_scene: PackedScene
 
 
 const APPS := ["Browser", "Files", "Notepad",]
@@ -90,10 +91,11 @@ func _on_icon_opened(app_name: String) -> void:
 		var page := browser_page_scene.instantiate()
 		win.set_app(page)
 		page.downloaded.connect(_on_virus_downloaded)
+	if app_name == "Notepad":
+		var page := notepad_page_scene.instantiate()
+		win.set_app(page)
 	else:
-		var placeholder := Label.new()
-		placeholder.text = "%s isn't built yet." % app_name
-		win.set_app(placeholder)
+		pass
 
 
 func _on_virus_downloaded() -> void:

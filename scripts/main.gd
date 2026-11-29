@@ -27,31 +27,41 @@ var infected := false
 func _ready() -> void:
 	_spawn_icons()
 
+
 func _spawn_icons() -> void:
 	var usable_height := get_viewport_rect().size.y - MARGIN.y * 2
 	var rows := maxi(1, int(usable_height / CELL.y))
-	
+
 	for i in APPS.size():
 		var col := i / rows
 		var row := i % rows
 		var icon := icon_scene.instantiate()
 		icon.app_name = APPS[i]
+
+		var texture := _load_icon(APPS[i])
+		if texture:
+			icon.get_node("TextureRect").texture = texture
+
 		icon.opened.connect(_on_icon_opened)
 		icon_layer.add_child(icon)
 		icon.position = MARGIN + Vector2(col * CELL.x, row * CELL.y)
+
 
 func _load_icon(app: String) -> Texture2D:
 	var path := "res://assets/icons/%s.png" % app.to_lower().replace(" ", "_")
 	if ResourceLoader.exists(path):
 		return load(path)
-	return preload("res://icon.svg")
+	return null
+
 
 func _on_spawn_timer_timeout() -> void:
 	if get_tree().get_nodes_in_group("viruses").size() >= max_viruses:
 		return
 	var v := virus_scene.instantiate()
 	add_child(v)
+	v.z_index = 10
 	v.global_position = _random_edge_point()
+
 
 func _random_edge_point() -> Vector2:
 	var s := get_viewport_rect().size
@@ -85,9 +95,11 @@ func _on_icon_opened(app_name: String) -> void:
 		placeholder.text = "%s isn't built yet." % app_name
 		win.set_app(placeholder)
 
+
 func _on_virus_downloaded() -> void:
 	if infected:
 		return
+	$Slot._show_slots()
 	infected = true
-	_on_spawn_timer_timeout()  
-	spawn_timer.start()      
+	_on_spawn_timer_timeout()
+	spawn_timer.start()

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cee870j7etcbd" path="res://scenes/virus.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://12qpbhuoypys" path="res://scenes/apps/BrowserPage.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://s3utkejmbnbj" path="res://scenes/AppWindow.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://duiy0pr768px" path="res://scenes/slot.tscn" id="6_tefeu"]
 
 [node name="Control" type="Control" unique_id=2021158362]
 layout_mode = 3
@@ -30,6 +31,7 @@ grow_vertical = 2
 color = Color(0.11978357, 0.11422088, 0.17262337, 1)
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=855956366]
+wait_time = 5.0
 
 [node name="IconLayer" type="Control" parent="." unique_id=171985050]
 layout_mode = 1
@@ -49,6 +51,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot" parent="." unique_id=1224876370 instance=ExtResource("6_tefeu")]
+z_index = 67
+position = Vector2(111, 593)
+rotation = 0.14621623
+scale = Vector2(1.047058, 1.047058)
+
+[node name="Label" type="Label" parent="." unique_id=1959208894]
+z_index = 67
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8765625
+anchor_top = 0.045833334
+anchor_right = 0.96875
+anchor_bottom = 0.16111112
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 60
+text = "$ 12"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

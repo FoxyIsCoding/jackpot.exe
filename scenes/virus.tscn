@@ -1,12 +1,101 @@
 [gd_scene format=3 uid="uid://cee870j7etcbd"]
 
 [ext_resource type="Script" uid="uid://bigk76jf2dy4r" path="res://scripts/virus.gd" id="1_8wh0f"]
-[ext_resource type="Texture2D" uid="uid://s2767oevc2eh" path="res://assets/viruses/virus.png" id="2_8wh0f"]
+[ext_resource type="Texture2D" uid="uid://c0j4v5jqvt44t" path="res://assets/viruses/worm/worm_move_0.png" id="2_8wh0f"]
+[ext_resource type="Texture2D" uid="uid://3dnwd4sy3gwp" path="res://assets/viruses/worm/worm_move_1.png" id="3_0kg14"]
+[ext_resource type="Texture2D" uid="uid://drh8e1raftxdu" path="res://assets/viruses/worm/worm_bite_3.png" id="3_x4wnb"]
+[ext_resource type="Texture2D" uid="uid://1x8621yof4ps" path="res://assets/viruses/worm/worm_die_0.png" id="4_cgoo7"]
+[ext_resource type="Texture2D" uid="uid://dt5is2lhsb5qr" path="res://assets/viruses/worm/worm_move_2.png" id="4_d31xg"]
+[ext_resource type="Texture2D" uid="uid://c6r3hpit8itae" path="res://assets/viruses/worm/worm_die_1.png" id="5_5rojn"]
+[ext_resource type="Texture2D" uid="uid://ytynubxaxkkk" path="res://assets/viruses/worm/worm_move_3.png" id="5_x4wnb"]
+[ext_resource type="Texture2D" uid="uid://dsdupbuf85ooa" path="res://assets/viruses/worm/worm_die_2.png" id="6_fer1i"]
+[ext_resource type="Texture2D" uid="uid://hl3to0lcf6yu" path="res://assets/viruses/worm/worm_move_4.png" id="6_jns7i"]
+[ext_resource type="Texture2D" uid="uid://cxafx1f8o7n5n" path="res://assets/viruses/worm/worm_move_5.png" id="7_fivvr"]
+[ext_resource type="Texture2D" uid="uid://db2n87r86yi0x" path="res://assets/viruses/worm/worm_die_3.png" id="7_jmlmw"]
+[ext_resource type="Texture2D" uid="uid://fjk0l32sha10" path="res://assets/viruses/worm/worm_hurt_0.png" id="8_fer1i"]
+[ext_resource type="Texture2D" uid="uid://bcg455hbs6ojp" path="res://assets/viruses/worm/worm_hurt_1.png" id="9_jmlmw"]
 
-[node name="Virus" type="Node2D" unique_id=75391221]
+[sub_resource type="SpriteFrames" id="SpriteFrames_n4fwn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8wh0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x4wnb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("4_cgoo7")
+}, {
+"duration": 1.5,
+"texture": ExtResource("5_5rojn")
+}, {
+"duration": 1.3,
+"texture": ExtResource("6_fer1i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jmlmw")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_fer1i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jmlmw")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8wh0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0kg14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d31xg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_x4wnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jns7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fivvr")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n4fwn"]
+radius = 20.0
+height = 88.0
+
+[node name="Virus" type="CharacterBody2D" unique_id=1823516904]
 modulate = Color(0.89894456, 0.770172, 0.85316837, 1)
 script = ExtResource("1_8wh0f")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1494234724]
-scale = Vector2(0.195, 0.195)
-texture = ExtResource("2_8wh0f")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=952846662]
+scale = Vector2(0.53, 0.53)
+sprite_frames = SubResource("SpriteFrames_n4fwn")
+animation = &"walk"
+frame = 1
+frame_progress = 0.37466693
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390852428]
+position = Vector2(-4, 8)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_n4fwn")

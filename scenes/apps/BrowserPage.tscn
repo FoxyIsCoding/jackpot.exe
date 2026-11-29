@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://12qpbhuoypys"]
+
+[ext_resource type="Texture2D" uid="uid://ccyg2263ptalh" path="res://icon.svg" id="1_dp5b0"]
+[ext_resource type="Script" uid="uid://du5bs717gnbj7" path="res://scripts/browser_page.gd" id="1_fe4e0"]
+
+[node name="BrowserPage" type="Control" unique_id=1942216444]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fe4e0")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1771618678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dp5b0")
+stretch_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TrapButton" type="Button" parent="." unique_id=900508378]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 41.0
+offset_right = 132.0
+offset_bottom = 68.0
+text = "clopse"

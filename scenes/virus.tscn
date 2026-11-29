@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cee870j7etcbd"]
 
 [ext_resource type="Script" uid="uid://bigk76jf2dy4r" path="res://scripts/virus.gd" id="1_8wh0f"]
-[ext_resource type="Texture2D" uid="uid://ccyg2263ptalh" path="res://icon.svg" id="1_s0dvx"]
+[ext_resource type="Texture2D" uid="uid://s2767oevc2eh" path="res://assets/viruses/virus.png" id="2_8wh0f"]
 
 [node name="Virus" type="Node2D" unique_id=75391221]
-modulate = Color(1, 0.6714925, 0.6540548, 1)
-self_modulate = Color(0.82125366, 0.025332779, 0.15293169, 1)
+modulate = Color(0.89894456, 0.770172, 0.85316837, 1)
 script = ExtResource("1_8wh0f")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1494234724]
-texture = ExtResource("1_s0dvx")
+scale = Vector2(0.195, 0.195)
+texture = ExtResource("2_8wh0f")

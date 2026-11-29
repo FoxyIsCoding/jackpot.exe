@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://b22scp8v5ovfy"]
+
+[ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="1_bgm65"]
+
+[sub_resource type="SystemFont" id="SystemFont_e2ab5"]
+
+[sub_resource type="SystemFont" id="SystemFont_bgm65"]
+font_names = PackedStringArray("Dungeon Mode")
+
+[node name="Lockscreen" type="Control" unique_id=1843178825]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bgm65")
+
+[node name="wallpaper" type="ColorRect" parent="." unique_id=1468100550]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11978357, 0.11422088, 0.17262337, 1)
+
+[node name="username" type="LineEdit" parent="." unique_id=304909056]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 453.0
+offset_top = -19.5
+offset_right = -453.0
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Username"
+alignment = 1
+
+[node name="password" type="LineEdit" parent="." unique_id=1545662641]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 453.0
+offset_top = 28.5
+offset_right = -453.0
+offset_bottom = 67.5
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Password"
+alignment = 1
+secret = true
+secret_character = "*"
+
+[node name="login_btn" type="Button" parent="." unique_id=1609084253]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 486.0
+offset_top = 82.5
+offset_right = -486.0
+offset_bottom = 125.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Login"
+
+[node name="hint" type="Label" parent="." unique_id=526667540]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -83.5
+offset_bottom = -60.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("SystemFont_e2ab5")
+text = "The screen is locked."
+horizontal_alignment = 1
+
+[node name="hint2" type="Label" parent="." unique_id=821049738]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -148.5
+offset_bottom = -91.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("SystemFont_bgm65")
+theme_override_font_sizes/font_size = 64
+text = "16:09"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=921509639]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 60.0
+offset_right = 90.0
+offset_bottom = 100.0
+rotation = -0.05403399
+scale = Vector2(4.8024483, 4.8024483)
+color = Color(1, 0.7882353, 0.3019608, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1485183273]
+layout_mode = 0
+offset_left = 57.999996
+offset_top = 65.0
+offset_right = 98.0
+offset_bottom = 105.0
+rotation = -0.05403399
+scale = Vector2(4.8024483, 4.8024483)
+color = Color(1, 0.7882353, 0.3019608, 0.11372549)
+
+[node name="Label" type="Label" parent="." unique_id=1511476088]
+layout_mode = 0
+offset_left = 53.999996
+offset_top = 110.0
+offset_right = 244.0
+offset_bottom = 159.0
+rotation = -0.054105207
+theme_override_colors/font_color = Color(1, 0.9412, 0.9608, 1)
+theme_override_colors/font_outline_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 14
+text = "LOGIN: demouser
+PASS: CollectorsFishes45"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1150044754]
+layout_mode = 0
+offset_left = 53.999996
+offset_top = 190.0
+offset_right = 244.0
+offset_bottom = 239.0
+rotation = -0.054105207
+theme_override_colors/font_color = Color(0.85696787, 0.8785245, 0.8806195, 1)
+theme_override_colors/font_outline_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 8
+text = "thank you for your purchase 
+at tunapc.com "
+horizontal_alignment = 1
+vertical_alignment = 1

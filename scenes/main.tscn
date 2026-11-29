@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://s3utkejmbnbj" path="res://scenes/AppWindow.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://duiy0pr768px" path="res://scenes/slot.tscn" id="6_tefeu"]
 
+[sub_resource type="SystemFont" id="SystemFont_tefeu"]
+font_names = PackedStringArray("Dungeon Mode")
+
 [node name="Control" type="Control" unique_id=2021158362]
 layout_mode = 3
 anchors_preset = 15
@@ -59,17 +62,21 @@ position = Vector2(111, 593)
 rotation = 0.14621623
 scale = Vector2(1.047058, 1.047058)
 
-[node name="Label" type="Label" parent="." unique_id=1959208894]
+[node name="money" type="Label" parent="." unique_id=1959208894]
 z_index = 67
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.8765625
-anchor_top = 0.045833334
-anchor_right = 0.96875
-anchor_bottom = 0.16111112
+anchor_left = 0.834375
+anchor_top = 0.023611112
+anchor_right = 0.9875
+anchor_bottom = 0.1388889
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 60
-text = "$ 12"
+theme_override_colors/font_color = Color(0.9513059, 0.9130113, 0.9830629, 1)
+theme_override_fonts/font = SubResource("SystemFont_tefeu")
+theme_override_font_sizes/font_size = 55
+text = "$12"
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://da0pa371n2rx8"]
+
+[ext_resource type="Script" uid="uid://cw6idwhdpfkaj" path="res://scripts/cardhud.gd" id="1_2pn20"]
+[ext_resource type="PackedScene" uid="uid://qok4vsbecff7" path="res://scenes/card.tscn" id="1_bt6fm"]
+
+[node name="hud" type="Control" unique_id=1516289300]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_2pn20")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" parent="." unique_id=1784123341 instance=ExtResource("1_bt6fm")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Card2" parent="." unique_id=1987885358 instance=ExtResource("1_bt6fm")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Card3" parent="." unique_id=904924182 instance=ExtResource("1_bt6fm")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Card4" parent="." unique_id=1891282164 instance=ExtResource("1_bt6fm")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Card5" parent="." unique_id=221691951 instance=ExtResource("1_bt6fm")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Card6" parent="." unique_id=1453209511 instance=ExtResource("1_bt6fm")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1

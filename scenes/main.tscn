@@ -23,6 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0wfyh")
 virus_scene = ExtResource("2_sugp2")
+max_viruses = 3
 icon_scene = ExtResource("1_o5qli")
 window_scene = ExtResource("4_tbgi4")
 browser_page_scene = ExtResource("4_jyhfs")
@@ -76,6 +77,7 @@ rotation = 0.14621623
 scale = Vector2(1.047058, 1.047058)
 
 [node name="money" type="Label" parent="." unique_id=1959208894]
+visible = false
 z_index = 67
 layout_mode = 1
 anchors_preset = -1
@@ -99,6 +101,7 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=600920718]
+visible = false
 layout_mode = 0
 anchor_left = 0.8539063
 anchor_top = 0.91944444

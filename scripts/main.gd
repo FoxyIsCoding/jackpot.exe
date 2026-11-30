@@ -158,12 +158,16 @@ func _on_icon_opened(app_name: String) -> void:
 	elif app_name == "Main Menu":
 		var page := start_menu_scene.instantiate()
 		win.set_app(page)
+		if page.has_signal("play_pressed"):
+			page.play_pressed.connect(_on_virus_downloaded)
 
 func _on_virus_downloaded() -> void:
 	if infected:
 		return
-	_close_window("Browser")
+	_close_window("Main Menu")
 	$Slot._show_slots()
+	$money.visible = true
+	$ProgressBar.visible = true
 	infected = true
 	_on_spawn_timer_timeout()
 	spawn_timer.start()

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://qok4vsbecff7"]
+
+[ext_resource type="Script" uid="uid://bj0u8a7ixv8u3" path="res://scripts/card.gd" id="1_6u4wf"]
+[ext_resource type="Texture2D" uid="uid://dvd06slqxmwgk" path="res://assets/cards/hammer_hover.png" id="1_d81rb"]
+
+[node name="Card" type="Control" unique_id=1784123341]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1120.0
+offset_bottom = -500.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(80, 110)
+script = ExtResource("1_6u4wf")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2076629097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.9999995
+offset_top = 5.0
+offset_right = 239.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.385, 0.385)
+texture = ExtResource("1_d81rb")

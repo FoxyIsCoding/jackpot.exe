@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bdpirqj81bles"]
+
+[ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="1_biwy1"]
+[ext_resource type="Texture2D" uid="uid://b6r2u7v6f4uww" path="res://assets/ui/gameover/logo.png" id="2_6u4la"]
+
+[node name="StartMenu" type="Control" unique_id=765839921]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_biwy1")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=125844335]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 260.0
+offset_top = 43.5
+offset_right = 12.0
+offset_bottom = 180.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="playBTN" type="Button" parent="VBoxContainer" unique_id=571984663]
+layout_mode = 2
+text = "Play"
+
+[node name="settingsBTN" type="Button" parent="VBoxContainer" unique_id=2055482854]
+layout_mode = 2
+text = "Settings"
+
+[node name="exitBTN" type="Button" parent="VBoxContainer" unique_id=1416340536]
+layout_mode = 2
+text = "Exit"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=71775572]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -134.0
+offset_right = 324.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6u4la")

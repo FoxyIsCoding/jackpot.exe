@@ -55,10 +55,10 @@ func _on_drag_input(event: InputEvent) -> void:
 		dragging = true
 		grab_offset = global_position - get_global_mouse_position()
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and visible \
-			and get_global_rect().has_point(get_global_mouse_position()):
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
 		move_to_front()
+
 
 func _process(_delta: float) -> void:
 	if not dragging:

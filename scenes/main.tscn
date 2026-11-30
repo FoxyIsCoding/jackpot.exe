@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://s3utkejmbnbj" path="res://scenes/AppWindow.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://duiy0pr768px" path="res://scenes/slot.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://ynkxhwv8d4y1" path="res://scenes/apps/NotepadPage.tscn" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://uwyfpfod3x3e" path="res://scenes/game_over.tscn" id="7_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bdpirqj81bles" path="res://scenes/apps/StartMenu.tscn" id="7_choun"]
 [ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="7_o6xl0"]
 
 [sub_resource type="SystemFont" id="SystemFont_tefeu"]
@@ -25,6 +27,8 @@ icon_scene = ExtResource("1_o5qli")
 window_scene = ExtResource("4_tbgi4")
 browser_page_scene = ExtResource("4_jyhfs")
 notepad_page_scene = ExtResource("6_tipki")
+start_menu_scene = ExtResource("7_choun")
+game_over_scene = ExtResource("7_85g3d")
 metadata/_edit_use_anchors_ = true
 
 [node name="wallpaper" type="ColorRect" parent="." unique_id=1825953553]
@@ -32,12 +36,18 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -497.77783
+offset_top = -280.0
+offset_right = 497.77783
+offset_bottom = 280.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.11978357, 0.11422088, 0.17262337, 1)
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=855956366]
-wait_time = 5.0
+
+[node name="WaveTimer" type="Timer" parent="." unique_id=2114507668]
+wait_time = 30.0
 
 [node name="IconLayer" type="Control" parent="." unique_id=171985050]
 layout_mode = 1
@@ -75,6 +85,12 @@ anchor_right = 0.9875
 anchor_bottom = 0.1388889
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0.9513059, 0.9130113, 0.9830629, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0.25565878, 0.25565878, 0.25565878, 1)
+theme_override_constants/shadow_offset_x = 422
+theme_override_constants/shadow_offset_y = 364
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 443
 theme_override_fonts/font = SubResource("SystemFont_tefeu")
 theme_override_font_sizes/font_size = 55
 text = "$12"

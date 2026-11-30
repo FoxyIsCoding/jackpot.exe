@@ -5,6 +5,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_ivrsd"]
 font_names = PackedStringArray("Hack")
+subpixel_positioning = 0
 
 [node name="AppWindow" type="Control" unique_id=259002284]
 layout_mode = 3
@@ -30,9 +31,10 @@ metadata/_edit_use_anchors_ = true
 [node name="DragArea" type="Control" parent="." unique_id=2045960576]
 layout_mode = 1
 anchor_left = 0.0078125
-anchor_right = 0.65234375
+anchor_right = 0.99296874
 anchor_bottom = 0.075
 grow_horizontal = 2
+mouse_default_cursor_shape = 6
 metadata/_edit_use_anchors_ = true
 
 [node name="Title" type="Label" parent="." unique_id=701669689]

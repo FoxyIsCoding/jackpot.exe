@@ -8,7 +8,14 @@ extends Control
 
 @export_category("Viruses")
 @export var virus_scene: PackedScene
+@export var trojan_scene: PackedScene
 @export var max_viruses := 6
+
+@export_category("Waves")
+@export var first_trojan_wave := 3
+@export var trojans_per_wave := 3
+@export var trojan_every_nth := 3
+
 @export_category("Icons")
 @export var icon_scene: PackedScene
 
@@ -31,14 +38,32 @@ extends Control
 const APPS := ["Files", "Notepad", "Calculator", "Games", "Mail", "Photos", "Settings"]
 
 const CELL := Vector2(110, 120)
-const MARGIN := Vector2(30, 30)
+const MARGIN := Vector2(15, 15)
 
 var open_windows := {}
 var infected := false
 var game_ended := false
 
-var money := 0.0
+var money := 0
 var time_survived := 0.0
+
+var current_wave := 1
+var spawns_this_wave := 0
+var trojans_spawned := 0
+
+
+const CARD_POOL := [
+	Hand.CardType.MAGNET,
+	Hand.CardType.HAMMER,
+	Hand.CardType.MYSTERY,
+	Hand.CardType.OVERCLOCK,
+	Hand.CardType.RECYCLE_BIN,
+	Hand.CardType.VIRUS_SCAN,
+	Hand.CardType.TASK_MONITOR,
+	Hand.CardType.FIREWALL,
+	Hand.CardType.CURSOR,
+	Hand.CardType.FLOPPY_SAVE,
+]
 
 # --------------------------------------------------------------------------------------------
 
@@ -48,6 +73,10 @@ func _ready() -> void:
 	progress_bar.min_value = 0.0
 	progress_bar.max_value = 100.0
 	progress_bar.value = 0.0
+	
+	$Slot.spin_started.connect(_on_spin_started)
+	$Slot.spin_finished.connect(_on_spin_finished)
+
 
 func _process(delta: float) -> void:
 	if game_ended:
@@ -58,7 +87,13 @@ func _process(delta: float) -> void:
 	if not wave_timer.is_stopped():
 		var elapsed := wave_timer.wait_time - wave_timer.time_left
 		progress_bar.value = (elapsed / wave_timer.wait_time) * 100.0
-
+	
+	var mouse := get_global_mouse_position()
+	Cursor.hovering = get_tree().get_nodes_in_group("viruses").any(
+		func(v): return v.global_position.distance_to(mouse) < click_radius
+	)
+	
+	$money.text = "$" + str(money)
 
 # --------------------------------------------------------------------------------------------
 
@@ -119,19 +154,16 @@ func _load_icon(app: String) -> Texture2D:
 func _on_spawn_timer_timeout() -> void:
 	if get_tree().get_nodes_in_group("viruses").size() >= max_viruses:
 		return
-	var v := virus_scene.instantiate()
+	var v := _pick_enemy_scene().instantiate()
 	add_child(v)
 	v.z_index = 10
 	v.global_position = _random_edge_point()
+	v.died.connect(_on_virus_died)
 
 
 func _random_edge_point() -> Vector2:
 	var s := get_viewport_rect().size
-	match randi() % 4:
-		0: return Vector2(randf() * s.x, -20)
-		1: return Vector2(randf() * s.x, s.y + 20)
-		2: return Vector2(-20, randf() * s.y)
-		_: return Vector2(s.x + 20, randf() * s.y)
+	return Vector2(s.x + 20, randf() * s.y)
 
 
 func _on_icon_opened(app_name: String) -> void:
@@ -168,7 +200,12 @@ func _on_virus_downloaded() -> void:
 	$Slot._show_slots()
 	$money.visible = true
 	$ProgressBar.visible = true
+	$hud.load_cards(Hand.CardType.HAMMER, Hand.CardType.MAGNET, Hand.CardType.MYSTERY, Hand.CardType.OVERCLOCK, Hand.CardType.RECYCLE_BIN)
 	infected = true
+	current_wave = 1
+	spawns_this_wave = 0
+	trojans_spawned = 0
+	wave_timer.start()
 	_on_spawn_timer_timeout()
 	spawn_timer.start()
 
@@ -193,3 +230,44 @@ func trigger_end() -> void:
 	
 	get_tree().current_scene.queue_free()
 	get_tree().current_scene = instance
+
+
+func _on_wave_timer_timeout() -> void:
+	if game_ended:
+		return
+	_start_next_wave()
+
+func _start_next_wave() -> void:
+	current_wave += 1
+	spawns_this_wave = 0
+	trojans_spawned = 0
+	progress_bar.value = 0
+	max_viruses += 1
+	wave_timer.wait_time = minf(wave_timer.wait_time * 1.15, 90.0)
+	wave_timer.start()
+	print(current_wave)
+
+func _pick_enemy_scene() -> PackedScene:
+	spawns_this_wave += 1
+	if current_wave >= first_trojan_wave \
+			and trojans_spawned < trojans_per_wave \
+			and spawns_this_wave % trojan_every_nth == 0:
+		trojans_spawned += 1
+		return trojan_scene
+	return virus_scene
+
+
+func _on_spin_started() -> void:
+	$hud.hide_cards()
+
+
+func _on_spin_finished() -> void:
+	if game_ended:
+		return
+	var pool := CARD_POOL.duplicate()
+	pool.shuffle()
+	$hud.load_cards(CARD_POOL.pick_random(), CARD_POOL.pick_random(), CARD_POOL.pick_random(),
+	CARD_POOL.pick_random(), CARD_POOL.pick_random())
+
+func _on_virus_died() -> void:
+	money += 1

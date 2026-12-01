@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://e5ohoq32p664"]
+
+[ext_resource type="Texture2D" uid="uid://b0k88tviftvn4" path="res://assets/ui/Vignette.png" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://c5kpaq144ulcq" path="res://scripts/credits.gd" id="1_2ckv8"]
+[ext_resource type="AudioStream" uid="uid://qhec7pai2aa8" path="res://assets/sounds/music/credits.ogg" id="2_0ctdu"]
+
+[sub_resource type="Animation" id="Animation_yeqti"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["[font_size=50]Made by:[/font_size]
+Foxyyk"]
+}
+
+[sub_resource type="Animation" id="Animation_0bpdh"]
+resource_name = "credits"
+length = 7.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["[font_size=50][b]THE END[/b][/font_size]", "[font_size=50][b]Mady By:[/b][/font_size]
+Foxyyk", "[font_size=50][b]Thanks To:[/b][/font_size]
+Godot Foundation, HackClub, Phantom", "[font_size=50][b]Music:[/b][/font_size]
+Foxyyk, PixaBay"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ckv8"]
+_data = {
+&"RESET": SubResource("Animation_yeqti"),
+&"credits": SubResource("Animation_0bpdh")
+}
+
+[node name="Credits" type="Control" unique_id=1484979600]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2ckv8")
+
+[node name="wallpaper" type="ColorRect" parent="." unique_id=1394098957]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -497.77783
+offset_top = -280.0
+offset_right = 497.77783
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49094552, 0.47306132, 0.61880916, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=744760776]
+libraries/ = SubResource("AnimationLibrary_2ckv8")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1901939320]
+stream = ExtResource("2_0ctdu")
+autoplay = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1696030762]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1240.0
+offset_bottom = -680.0
+texture = ExtResource("1_0bpdh")
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1462719407]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[font_size=50]Made by:[/font_size]
+Foxyyk"
+horizontal_alignment = 1
+vertical_alignment = 1
+selection_enabled = true

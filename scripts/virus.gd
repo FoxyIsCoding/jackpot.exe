@@ -36,7 +36,6 @@ func take_damage(amount: float, from_pos := Vector2.INF) -> void:
 	if from_pos != Vector2.INF:
 		global_position += (global_position - from_pos).normalized() * 10.0
 
-	# white flash
 	sprite.modulate = Color(2, 2, 2)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.15)
 

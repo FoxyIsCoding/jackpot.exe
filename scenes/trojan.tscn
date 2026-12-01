@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cyanl3o5fctem"]
+
+[ext_resource type="Script" uid="uid://bigk76jf2dy4r" path="res://scripts/virus.gd" id="1_y26ih"]
+[ext_resource type="Texture2D" uid="uid://tomalx28g7c8" path="res://assets/viruses/trojan/trojan_bite_0.png" id="2_gtdxu"]
+[ext_resource type="Texture2D" uid="uid://b6wv8bkvvq3o0" path="res://assets/viruses/trojan/trojan_bite_1.png" id="3_qvvpi"]
+[ext_resource type="Texture2D" uid="uid://btikwx3tt08fs" path="res://assets/viruses/trojan/trojan_bite_2.png" id="4_5x1li"]
+[ext_resource type="Texture2D" uid="uid://dsxy6ka5taudi" path="res://assets/viruses/trojan/trojan_bite_3.png" id="5_5ryl0"]
+[ext_resource type="Texture2D" uid="uid://b3yv7bel7bewk" path="res://assets/viruses/trojan/trojan_move_4.png" id="6_bo6gw"]
+[ext_resource type="Texture2D" uid="uid://po8fkl1nh4uc" path="res://assets/viruses/trojan/trojan_move_5.png" id="7_wv1p1"]
+[ext_resource type="Texture2D" uid="uid://cf4psko0jsykh" path="res://assets/viruses/trojan/trojan_die_0.png" id="8_gtdxu"]
+[ext_resource type="Texture2D" uid="uid://dc1dbxl2hsals" path="res://assets/viruses/trojan/trojan_die_1.png" id="9_qvvpi"]
+[ext_resource type="Texture2D" uid="uid://dfmkcyfgjwevp" path="res://assets/viruses/trojan/trojan_die_2.png" id="10_5x1li"]
+[ext_resource type="Texture2D" uid="uid://cqpnk6g1qnqs7" path="res://assets/viruses/trojan/trojan_die_3.png" id="11_5ryl0"]
+[ext_resource type="Texture2D" uid="uid://chss20h5xqpkf" path="res://assets/viruses/trojan/trojan_disguise_1.png" id="12_gtdxu"]
+[ext_resource type="Texture2D" uid="uid://b8chymuins7ns" path="res://assets/viruses/trojan/trojan_hurt_0.png" id="12_y26ih"]
+[ext_resource type="Texture2D" uid="uid://dv1kcl71phx0l" path="res://assets/viruses/trojan/trojan_hurt_1.png" id="13_0g0ca"]
+[ext_resource type="Texture2D" uid="uid://c4r1echfe2tcc" path="res://assets/viruses/trojan/trojan_disguise_0.png" id="13_qvvpi"]
+[ext_resource type="Texture2D" uid="uid://b4rr8s0wcvaby" path="res://assets/viruses/trojan/trojan_move_0.png" id="14_gtdxu"]
+[ext_resource type="Texture2D" uid="uid://cbwst6cv3vtjg" path="res://assets/viruses/trojan/trojan_move_1.png" id="15_qvvpi"]
+[ext_resource type="Texture2D" uid="uid://cg2l24sweco6l" path="res://assets/viruses/trojan/trojan_move_2.png" id="16_5x1li"]
+[ext_resource type="Texture2D" uid="uid://gbtnmqn1ccak" path="res://assets/viruses/trojan/trojan_reveal_0.png" id="16_qvvpi"]
+[ext_resource type="Texture2D" uid="uid://dkcfk7urcyybb" path="res://assets/viruses/trojan/trojan_move_3.png" id="17_5ryl0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n4fwn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gtdxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qvvpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5x1li")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5ryl0")
+}],
+"loop": 1,
+"name": &"bite",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bo6gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wv1p1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_gtdxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qvvpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5x1li")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5ryl0")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_gtdxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_qvvpi")
+}],
+"loop": 0,
+"name": &"hide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_y26ih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0g0ca")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_qvvpi")
+}],
+"loop": 1,
+"name": &"reveal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_gtdxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qvvpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_5x1li")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_5ryl0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bo6gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wv1p1")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n4fwn"]
+radius = 20.0
+height = 52.0
+
+[node name="Virus" type="CharacterBody2D" unique_id=1823516904]
+modulate = Color(0.89894456, 0.770172, 0.85316837, 1)
+script = ExtResource("1_y26ih")
+icon_damage_per_sec = 20.0
+window_damage_per_sec = 30.0
+max_hp = 150.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=952846662]
+scale = Vector2(0.23, 0.23)
+sprite_frames = SubResource("SpriteFrames_n4fwn")
+animation = &"walk"
+frame_progress = 0.69644076
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390852428]
+position = Vector2(1, 5)
+shape = SubResource("CapsuleShape2D_n4fwn")

@@ -10,6 +10,9 @@ var is_active := false
 var is_hovered := false
 var is_clicking := false
 
+signal spin_started
+signal spin_finished
+
 func _ready() -> void:
 	if not anim.animation_finished.is_connected(_on_animation_finished):
 		anim.animation_finished.connect(_on_animation_finished)
@@ -56,6 +59,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if _mouse_over() and not is_clicking:
 			is_clicking = true
+			spin_started.emit()
 			anim.play("click")
 			anim.set_frame_and_progress(0, 0.0)
 
@@ -65,6 +69,7 @@ func _on_animation_finished() -> void:
 		is_active = true
 	elif anim.animation == &"click":
 		is_clicking = false
+		spin_finished.emit()
 		if _mouse_over():
 			anim.animation = &"hover_start"
 			anim.frame = anim.sprite_frames.get_frame_count(&"hover_start") - 1

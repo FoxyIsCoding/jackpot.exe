@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dfi1sp6cn0ep1" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://66yty5rop2mo" path="res://scenes/icon.tscn" id="1_o5qli"]
-[ext_resource type="PackedScene" uid="uid://cee870j7etcbd" path="res://scenes/virus.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cee870j7etcbd" path="res://scenes/worm.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cyanl3o5fctem" path="res://scenes/trojan.tscn" id="3_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://12qpbhuoypys" path="res://scenes/apps/BrowserPage.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://s3utkejmbnbj" path="res://scenes/AppWindow.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://duiy0pr768px" path="res://scenes/slot.tscn" id="6_tefeu"]
@@ -10,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://uwyfpfod3x3e" path="res://scenes/game_over.tscn" id="7_85g3d"]
 [ext_resource type="PackedScene" uid="uid://bdpirqj81bles" path="res://scenes/apps/StartMenu.tscn" id="7_choun"]
 [ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://da0pa371n2rx8" path="res://scenes/cardhud.tscn" id="11_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://b0k88tviftvn4" path="res://assets/ui/Vignette.png" id="13_trceg"]
 
 [sub_resource type="SystemFont" id="SystemFont_tefeu"]
 font_names = PackedStringArray("Dungeon Mode")
@@ -23,6 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0wfyh")
 virus_scene = ExtResource("2_sugp2")
+trojan_scene = ExtResource("3_eb6dy")
 max_viruses = 3
 icon_scene = ExtResource("1_o5qli")
 window_scene = ExtResource("4_tbgi4")
@@ -48,7 +52,7 @@ color = Color(0.11978357, 0.11422088, 0.17262337, 1)
 [node name="SpawnTimer" type="Timer" parent="." unique_id=855956366]
 
 [node name="WaveTimer" type="Timer" parent="." unique_id=2114507668]
-wait_time = 30.0
+wait_time = 10.0
 
 [node name="IconLayer" type="Control" parent="." unique_id=171985050]
 layout_mode = 1
@@ -112,4 +116,21 @@ value = 69.0
 rounded = true
 metadata/_edit_use_anchors_ = true
 
+[node name="hud" parent="." unique_id=1516289300 instance=ExtResource("11_ya4ey")]
+z_index = 67
+layout_mode = 1
+max_hand_width = 500.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1502687708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_trceg")
+metadata/_edit_use_anchors_ = true
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]

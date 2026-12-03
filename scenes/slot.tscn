@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cs2pbw013x2l4" path="res://assets/ui/slot_btn/idle_breathe/idle_breathe_00.png" id="1_j3pjh"]
 [ext_resource type="Texture2D" uid="uid://bnt1jkcpe052q" path="res://assets/ui/slot_btn/idle_breathe/idle_breathe_01.png" id="2_frww7"]
 [ext_resource type="Texture2D" uid="uid://cwfnq3bitmkau" path="res://assets/ui/slot_btn/appear_fly_in/appear_fly_in_01.png" id="2_hoyn5"]
+[ext_resource type="Shader" uid="uid://cu56a64w85836" path="res://shaders/cooldown.gdshader" id="2_ssqa6"]
 [ext_resource type="Texture2D" uid="uid://7w7f2niu500v" path="res://assets/ui/slot_btn/appear_fly_in/appear_fly_in_02.png" id="3_kxblp"]
 [ext_resource type="Texture2D" uid="uid://bwricrl0q5hj7" path="res://assets/ui/slot_btn/idle_breathe/idle_breathe_02.png" id="3_vg6qj"]
 [ext_resource type="Texture2D" uid="uid://b7svpklwd8g24" path="res://assets/ui/slot_btn/appear_fly_in/appear_fly_in_03.png" id="4_fltqi"]
@@ -106,6 +107,18 @@
 [ext_resource type="Texture2D" uid="uid://bqksfdnpcfkly" path="res://assets/ui/slot_btn/idle_reel_peek/idle_reel_peek_17.png" id="88_1xnfx"]
 [ext_resource type="Texture2D" uid="uid://ccujgbxks083w" path="res://assets/ui/slot_btn/idle_reel_peek/idle_reel_peek_18.png" id="89_lccn0"]
 [ext_resource type="Texture2D" uid="uid://psyjb5widasp" path="res://assets/ui/slot_btn/idle_reel_peek/idle_reel_peek_19.png" id="90_d1k63"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_031he"]
+shader = ExtResource("2_ssqa6")
+shader_parameter/inactive_color = Color(0.103743605, 0.103743516, 0.103743516, 1)
+shader_parameter/cooldown_bg = Color(1, 1, 1, 1)
+shader_parameter/active_color = Color(1, 0, 0, 1)
+shader_parameter/progress = 0.0
+shader_parameter/overlay_strength = 0.6400000304
+shader_parameter/bg_overlay_strength = 0.0
+shader_parameter/active_overlay_strength = 0.0
+shader_parameter/is_active = false
+shader_parameter/cooldown_bg_switch = true
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_n4fwn"]
 animations = [{
@@ -466,6 +479,7 @@ priority = 1
 script = ExtResource("1_7xmqp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=857325231]
+material = SubResource("ShaderMaterial_031he")
 sprite_frames = SubResource("SpriteFrames_n4fwn")
 animation = &"hidden"
 

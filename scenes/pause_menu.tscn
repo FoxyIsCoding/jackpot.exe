@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://g7v36cqxrpbh"]
+
+[ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="1_myx47"]
+[ext_resource type="Shader" uid="uid://c0m1f2yud3vyu" path="res://shaders/blur.gdshader" id="1_n87rw"]
+[ext_resource type="Script" uid="uid://chw531pniqs3m" path="res://scripts/pause_menu.gd" id="2_5d2l8"]
+[ext_resource type="Texture2D" uid="uid://c78a84thlcoye" path="res://assets/ui/gameover/paused.png" id="3_kukqi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4fwn"]
+shader = ExtResource("1_n87rw")
+shader_parameter/blur_radius = 29
+shader_parameter/Darkness = 0.0350000016625
+shader_parameter/R = 0.0
+shader_parameter/G = 0.0
+shader_parameter/B = 0.0
+shader_parameter/blur_strength = 4.91800023034512
+
+[node name="PauseMenu" type="Control" unique_id=1776142769]
+top_level = true
+z_index = 448
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 360)
+theme = ExtResource("1_myx47")
+script = ExtResource("2_5d2l8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=650160664]
+material = SubResource("ShaderMaterial_n4fwn")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.3416667
+anchor_top = -0.34166667
+anchor_right = 1.3416667
+anchor_bottom = 1.3416667
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2018496040]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.31572264
+anchor_top = 0.2180625
+anchor_right = 0.68427736
+anchor_bottom = 0.38610417
+offset_left = -189.125
+offset_top = -48.504997
+offset_right = 189.125
+offset_bottom = 48.505005
+scale = Vector2(0.555, 0.555)
+pivot_offset = Vector2(425, 109)
+texture = ExtResource("3_kukqi")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=820985863]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.40390626
+anchor_top = 0.4861111
+anchor_right = 0.5960938
+anchor_bottom = 0.5138889
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=1570858967]
+layout_mode = 2
+theme = ExtResource("1_myx47")
+theme_type_variation = &"LavenderButton"
+text = "Continue"
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=568045675]
+layout_mode = 2
+theme = ExtResource("1_myx47")
+text = "Settings"
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=303917216]
+layout_mode = 2
+theme = ExtResource("1_myx47")
+text = "Exit"
+
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

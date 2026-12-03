@@ -1,10 +1,11 @@
 extends Control
 
-@onready var icon_layer: Control = $IconLayer
-@onready var window_layer: Control = $WindowLayer
+@onready var icon_layer: Control = $Desktop/IconLayer
+@onready var window_layer: Control = $Desktop/WindowLayer
 @onready var spawn_timer: Timer = $SpawnTimer
 @onready var wave_timer: Timer = $WaveTimer
 @onready var progress_bar: ProgressBar = $ProgressBar
+@onready var desktop: Control = $Desktop
 
 @export_category("Viruses")
 @export var virus_scene: PackedScene
@@ -31,6 +32,15 @@ extends Control
 
 @export_category("Extra Scenes")
 @export var game_over_scene: PackedScene
+@export var pause_menu_scene: PackedScene
+
+@export_category("Zoom")
+@export var zoom_speed: float = 0.1
+@export var min_zoom: float = 0
+@export var max_zoom: float = 2.5
+@export var zoom_smoothing: float = 8.0
+
+
 
 
 # --------------------------------------------------------------------------------------------
@@ -38,7 +48,7 @@ extends Control
 const APPS := ["Files", "Notepad", "Calculator", "Games", "Mail", "Photos", "Settings"]
 
 const CELL := Vector2(110, 120)
-const MARGIN := Vector2(15, 15)
+const MARGIN := Vector2(30, 30)
 
 var open_windows := {}
 var infected := false
@@ -51,6 +61,10 @@ var current_wave := 1
 var spawns_this_wave := 0
 var trojans_spawned := 0
 
+var target_zoom: float = 1.0
+var current_zoom: float = 1.0
+
+var pause_menu: Control = null
 
 const CARD_POOL := [
 	Hand.CardType.MAGNET,
@@ -76,6 +90,9 @@ func _ready() -> void:
 	
 	$Slot.spin_started.connect(_on_spin_started)
 	$Slot.spin_finished.connect(_on_spin_finished)
+	Audio.transition_music("res://assets/sounds/music/credits.ogg", 0.5)
+	zoom(-0.1)
+
 
 
 func _process(delta: float) -> void:
@@ -94,6 +111,13 @@ func _process(delta: float) -> void:
 	)
 	
 	$money.text = "$" + str(money)
+	
+	var weight := 1.0 - exp(-zoom_smoothing * delta)
+
+	current_zoom = lerpf(current_zoom, target_zoom, weight)
+
+	desktop.pivot_offset = desktop.size / 2.0
+	desktop.scale = Vector2.ONE * current_zoom
 
 # --------------------------------------------------------------------------------------------
 
@@ -101,15 +125,29 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		var pos := get_global_mouse_position()
 		var best: Node2D = null
-		var best_dist := click_radius
+		var best_dist: float = click_radius
+		
 		for v in get_tree().get_nodes_in_group("viruses"):
 			var d: float = v.global_position.distance_to(pos)
 			if d < best_dist:
 				best_dist = d
 				best = v
+			
 		if best != null:
 			best.take_damage(click_damage, pos)
+			Audio.play("res://assets/sounds/damage.mp3", Audio.SoundType.SFX)
 			get_viewport().set_input_as_handled()
+		
+	if event.is_action_pressed("ui_cancel"):
+		if is_instance_valid(pause_menu):
+			return
+		
+		pause_menu = pause_menu_scene.instantiate()
+		get_tree().root.add_child(pause_menu)
+		pause_menu.z_index = 6767
+		get_tree().paused = true
+		
+		get_viewport().set_input_as_handled()
 
 func _spawn_icons() -> void:
 	var usable_height := get_viewport_rect().size.y - MARGIN.y * 2
@@ -196,7 +234,12 @@ func _on_icon_opened(app_name: String) -> void:
 func _on_virus_downloaded() -> void:
 	if infected:
 		return
+	$AnimationPlayer.play("start_vig")
 	_close_window("Main Menu")
+	Audio.stop_all()
+	Audio.transition_music("res://assets/sounds/music/game_intro.ogg", 1, false)
+	zoom(1.0 - target_zoom)
+	Audio.transition_music("res://assets/sounds/music/game.ogg", 1, false, true)
 	$Slot._show_slots()
 	$money.visible = true
 	$ProgressBar.visible = true
@@ -208,6 +251,7 @@ func _on_virus_downloaded() -> void:
 	wave_timer.start()
 	_on_spawn_timer_timeout()
 	spawn_timer.start()
+	announce_wave(1)
 
 
 func _close_window(app_name: String) -> void:
@@ -243,9 +287,9 @@ func _start_next_wave() -> void:
 	trojans_spawned = 0
 	progress_bar.value = 0
 	max_viruses += 1
-	wave_timer.wait_time = minf(wave_timer.wait_time * 1.15, 90.0)
+	wave_timer.wait_time = minf(wave_timer.wait_time * 1.5, 90.0)
 	wave_timer.start()
-	print(current_wave)
+	announce_wave(current_wave)
 
 func _pick_enemy_scene() -> PackedScene:
 	spawns_this_wave += 1
@@ -271,3 +315,23 @@ func _on_spin_finished() -> void:
 
 func _on_virus_died() -> void:
 	money += 1
+
+func zoom(amount: float) -> void:
+	target_zoom = clampf(
+		target_zoom + amount,
+		min_zoom,
+		max_zoom
+	)
+
+func announce_wave(wave: int) -> void:
+	$AnimatedSprite2D.modulate.a = 1.0
+	$AnimatedSprite2D.visible = true
+	Audio.play("res://assets/sounds/wave_complete.mp3", Audio.SoundType.SFX)
+	$AnimatedSprite2D.play("wave_" + str(wave))
+	await $AnimatedSprite2D.animation_finished
+	$AnimatedSprite2D.play("default")
+	await get_tree().create_timer(3.0).timeout
+	var tween := create_tween()
+	tween.tween_property($AnimatedSprite2D, "modulate:a", 0.0, 0.5)
+	await tween.finished
+	$AnimatedSprite2D.visible = false

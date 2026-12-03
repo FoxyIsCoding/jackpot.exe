@@ -54,7 +54,6 @@
 [ext_resource type="Texture2D" uid="uid://bs6ytlm05umav" path="res://ui_theme/textures/arrow_right.png" id="52"]
 [ext_resource type="Texture2D" uid="uid://civ3e7361a1nf" path="res://ui_theme/textures/tooltip.png" id="53"]
 [ext_resource type="Texture2D" uid="uid://cakne0j7ltveh" path="res://ui_theme/textures/progress_bg.png" id="54"]
-[ext_resource type="Texture2D" uid="uid://crgajuqr5682f" path="res://ui_theme/textures/progress_fill.png" id="55"]
 [ext_resource type="Texture2D" uid="uid://icy8fa3pvabk" path="res://ui_theme/textures/progress_fill_teal.png" id="56"]
 [ext_resource type="Texture2D" uid="uid://b4vh28elgadnc" path="res://ui_theme/textures/grabber.png" id="57"]
 [ext_resource type="Texture2D" uid="uid://dtrcvnevwau5j" path="res://ui_theme/textures/grabber_hover.png" id="58"]
@@ -591,7 +590,7 @@ content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-texture = ExtResource("55")
+texture = ExtResource("51")
 texture_margin_left = 12.0
 texture_margin_top = 12.0
 texture_margin_right = 12.0

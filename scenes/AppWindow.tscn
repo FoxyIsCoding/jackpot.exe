@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://s3utkejmbnbj"]
 
 [ext_resource type="Script" uid="uid://cxkekt111hhmq" path="res://scripts/app_window.gd" id="1_5617u"]
-[ext_resource type="Texture2D" uid="uid://dxw6mfsysv4xe" path="res://assets/app_frame.png" id="2_ppari"]
+[ext_resource type="Texture2D" uid="uid://bwbk6ve8x0ajo" path="res://assets/app_frame.png" id="2_ppari"]
 
 [sub_resource type="SystemFont" id="SystemFont_ivrsd"]
 font_names = PackedStringArray("Hack")
@@ -15,6 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5617u")
+max_hp = 30.0
 
 [node name="Frame" type="TextureRect" parent="." unique_id=1767819634]
 layout_mode = 1

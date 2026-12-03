@@ -15,6 +15,11 @@ var is_hovered: bool = false
 
 var _hover_tween: Tween
 
+var is_selected := false 
+var rest_rotation := 0.0
+
+signal clicked(card: Card)
+
 func _ready() -> void:
 	_update_pivot()
 	resized.connect(_update_pivot)
@@ -23,6 +28,12 @@ func _ready() -> void:
 		mouse_entered.connect(_on_mouse_entered)
 	if not mouse_exited.is_connected(_on_mouse_exited):
 		mouse_exited.connect(_on_mouse_exited)
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			clicked.emit(self)
+			accept_event()
 
 func _update_pivot() -> void:
 	pivot_offset = size * 0.5
@@ -60,6 +71,7 @@ func _on_mouse_entered() -> void:
 	z_index = 100
 	_update_pivot()
 	_set_artwork(hover_texture)
+	Audio.play("res://assets/sounds/card_hover.mp3", Audio.SoundType.SFX)
 
 	_kill_hover_tween()
 	_hover_tween = create_tween().set_parallel(true)
@@ -72,17 +84,54 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	is_hovered = false
-	z_index = 0
+	z_index = 100 if is_selected else 0
 	_update_pivot()
-	_set_artwork(normal_texture)
-
+	_set_artwork(hover_texture if is_selected else normal_texture)
+	
 	_kill_hover_tween()
+	
+	var target_pos := rest_position
+	var target_rot := rest_rotation_degrees
+	var target_scale := Vector2.ONE
+	
+	if is_selected:
+		target_pos.y -= 45.0
+		target_scale = Vector2.ONE * 1.08
+	
 	_hover_tween = create_tween().set_parallel(true)
 	_hover_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_hover_tween.tween_property(self, "position", rest_position, hover_duration)
-	_hover_tween.tween_property(self, "rotation_degrees", rest_rotation_degrees, hover_duration)
-	_hover_tween.tween_property(self, "scale", Vector2.ONE, hover_duration)
+	
+	_hover_tween.tween_property(self, "position", target_pos, hover_duration)
+	_hover_tween.tween_property(self, "rotation_degrees", target_rot if is_selected else target_rot, hover_duration)
+	_hover_tween.tween_property(self, "scale", target_scale, hover_duration)
 
 func _kill_hover_tween() -> void:
 	if _hover_tween and _hover_tween.is_valid():
 		_hover_tween.kill()
+
+
+func set_selected(value: bool) -> void:
+	is_selected = value
+	
+	_kill_hover_tween()
+	
+	var target_pos := rest_position
+	var target_rot := rest_rotation_degrees
+	var target_scale := Vector2.ONE
+	
+	if is_selected:
+		target_pos.y -= 45.0
+		target_rot = 0.0
+		target_scale = Vector2.ONE * 1.08
+	elif is_hovered:
+		target_pos.y -= hover_lift
+		target_scale = Vector2.ONE * hover_scale
+		
+	z_index = 100 if is_selected or is_hovered else 0
+	
+	_hover_tween = create_tween().set_parallel(true)
+	_hover_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	
+	_hover_tween.tween_property(self, "position", target_pos, 0.2)
+	_hover_tween.tween_property(self, "rotation_degrees", target_rot, 0.2)
+	_hover_tween.tween_property(self, "scale", target_scale, 0.2)

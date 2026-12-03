@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://phcvkfqigqwa"]
+
+[ext_resource type="Shader" uid="uid://c0m1f2yud3vyu" path="res://shaders/blur.gdshader" id="1_ci552"]
+[ext_resource type="Texture2D" uid="uid://b6jdndaqa4h33" path="res://assets/cards/firewall_selected.png" id="2_50phg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_50phg"]
+shader = ExtResource("1_ci552")
+shader_parameter/blur_amount = 2.0
+shader_parameter/Darkness = 0.0350000016625
+shader_parameter/R = 0.0
+shader_parameter/G = 0.0
+shader_parameter/B = 0.0
+
+[node name="Help" type="Control" unique_id=1892956528]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1975302115]
+material = SubResource("ShaderMaterial_50phg")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.3416667
+anchor_top = -0.34166667
+anchor_right = 1.3416667
+anchor_bottom = 1.3416667
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1044787125]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=298617055]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="ScrollContainer/VBoxContainer" unique_id=440151163]
+layout_mode = 2
+dragging_enabled = false
+
+[node name="TextureRect" type="TextureRect" parent="ScrollContainer/VBoxContainer/HSplitContainer" unique_id=1836295104]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("2_50phg")
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/HSplitContainer" unique_id=825962162]
+layout_mode = 2
+text = "Spawns a wall for 10 seconds to a place you choose to block of viruses."

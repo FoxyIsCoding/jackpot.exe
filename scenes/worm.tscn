@@ -111,9 +111,6 @@ script = ExtResource("1_8wh0f")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=952846662]
 scale = Vector2(0.53, 0.53)
 sprite_frames = SubResource("SpriteFrames_n4fwn")
-animation = &"bite"
-frame = 1
-frame_progress = 0.17945209
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390852428]
 position = Vector2(-4, 8)

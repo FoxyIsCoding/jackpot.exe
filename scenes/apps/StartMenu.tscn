@@ -47,12 +47,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -36.0
-offset_top = -134.0
-offset_right = 324.0
-offset_bottom = -10.0
+offset_left = -378.5
+offset_top = -149.00002
+offset_right = 666.5
+offset_bottom = 69.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.38, 0.38)
+pivot_offset = Vector2(522.5, 109)
 texture = ExtResource("2_6u4la")
 
 [connection signal="pressed" from="VBoxContainer/playBTN" to="." method="_on_play_btn_pressed"]
+[connection signal="pressed" from="VBoxContainer/exitBTN" to="." method="_on_exit_btn_pressed"]

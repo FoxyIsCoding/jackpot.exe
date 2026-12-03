@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://07llvx2gpt8h"]
+
+[ext_resource type="Shader" uid="uid://c0m1f2yud3vyu" path="res://shaders/blur.gdshader" id="1_5p8wc"]
+[ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="2_r6d6q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r6d6q"]
+shader = ExtResource("1_5p8wc")
+shader_parameter/blur_radius = 29
+shader_parameter/Darkness = 0.0350000016625
+shader_parameter/R = 0.0
+shader_parameter/G = 0.0
+shader_parameter/B = 0.0
+shader_parameter/blur_strength = 4.91800023034512
+
+[node name="Settings" type="Control" unique_id=1780942186]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=495745818]
+material = SubResource("ShaderMaterial_r6d6q")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.3416667
+anchor_top = -0.34166667
+anchor_right = 1.3416667
+anchor_bottom = 1.3416667
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1102754990]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.40390626
+anchor_top = 0.4861111
+anchor_right = 0.5960938
+anchor_bottom = 0.5138889
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_r6d6q")
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer" unique_id=2093749683]
+layout_mode = 2
+theme = ExtResource("2_r6d6q")
+text = "V-Sync enabled"

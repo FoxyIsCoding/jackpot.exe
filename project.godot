@@ -14,11 +14,12 @@ config/name="jackpot.exe"
 run/main_scene="uid://b4a2updehpw63"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/show_image=false
-config/icon="res://icon.svg"
+config/icon="uid://y5inb1u7ht8k"
 
 [autoload]
 
 Cursor="*uid://cid5ivkt861rr"
+Audio="*uid://dbgiv1qi3o2x"
 
 [display]
 

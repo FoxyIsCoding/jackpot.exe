@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dbgiv1qi3o2x"]
+
+[ext_resource type="Script" uid="uid://cac5wqxyemvjk" path="res://scripts/audio_manager.gd" id="1_6n3bj"]
+
+[node name="Audio" type="Control" unique_id=1655224965]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6n3bj")
+
+[node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=393537166]

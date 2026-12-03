@@ -7,9 +7,48 @@
 [ext_resource type="Texture2D" uid="uid://blr2flq2dpthx" path="res://ui_theme/textures/btn_lav_hover.png" id="4_2jtsn"]
 [ext_resource type="Texture2D" uid="uid://220iedkqq7pj" path="res://ui_theme/textures/btn_lav_disabled.png" id="5_8bugq"]
 [ext_resource type="Texture2D" uid="uid://b6msyh1is51qc" path="res://ui_theme/textures/focus.png" id="6_wawo4"]
+[ext_resource type="Shader" uid="uid://dd5w3rt35mnv8" path="res://shaders/vhs.gdshader" id="8_2jtsn"]
+
+[sub_resource type="Animation" id="Animation_2jtsn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.715, 0.715)]
+}
+
+[sub_resource type="Animation" id="Animation_8bugq"]
+resource_name = "diee"
+length = 12.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.35355368, 0.35355368),
+"update": 0,
+"values": [Vector2(0.715, 0.715), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wawo4"]
+_data = {
+&"RESET": SubResource("Animation_2jtsn"),
+&"diee": SubResource("Animation_8bugq")
+}
 
 [sub_resource type="SystemFont" id="SystemFont_n4fwn"]
 font_names = PackedStringArray("monogram")
+subpixel_positioning = 0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_56v3a"]
 content_margin_left = 16.0
@@ -76,6 +115,13 @@ texture_margin_bottom = 16.0
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8bugq"]
+shader = ExtResource("8_2jtsn")
+shader_parameter/blur_radius = 0.3850000182875
+shader_parameter/blur_amount = 5.0000002375
+shader_parameter/blur_inner = 0.6250000296875
+shader_parameter/blur_outer = 0.9750000463125
+
 [node name="GameOver" type="Control" unique_id=1563552676]
 layout_mode = 3
 anchors_preset = 15
@@ -88,36 +134,37 @@ script = ExtResource("2_irg28")
 
 [node name="wallpaper" type="ColorRect" parent="." unique_id=472109816]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_left = -0.29921874
+anchor_top = -0.21944444
+anchor_right = 1.2992188
+anchor_bottom = 1.2194444
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.11978357, 0.11422088, 0.17262337, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="." unique_id=1597433878]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1539885135]
+libraries/ = SubResource("AnimationLibrary_wawo4")
+
+[node name="Control" type="Control" parent="." unique_id=1583869231]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.05703125
-anchor_top = 0.20694442
-anchor_right = 0.628125
-anchor_bottom = 0.3527778
-offset_right = -10.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = SubResource("SystemFont_n4fwn")
-theme_override_font_sizes/font_size = 62
-text = "Your PC has ran into a problem.
-Your run is over."
+scale = Vector2(0.715, 0.715)
+pivot_offset = Vector2(640, 360)
 metadata/_edit_use_anchors_ = true
 
-[node name="stats" type="Label" parent="." unique_id=391683821]
+[node name="stats" type="Label" parent="Control" unique_id=391683821]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05625
-anchor_top = 0.5888889
+anchor_top = 0.08888891
 anchor_right = 0.6273438
-anchor_bottom = 0.8055556
+anchor_bottom = 0.30555552
 offset_right = -10.0
 grow_vertical = 2
 theme_override_fonts/font = SubResource("SystemFont_n4fwn")
@@ -127,26 +174,33 @@ Money: 12$
 Time survived: XXmins"
 metadata/_edit_use_anchors_ = true
 
-[node name="Button" type="Button" parent="." unique_id=1715201705]
+[node name="Button" type="Button" parent="Control" unique_id=1715201705]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.05703125
-anchor_top = 0.8111111
-anchor_right = 0.28125
-anchor_bottom = 0.90694445
-grow_vertical = 0
+anchor_left = 0.28081298
+anchor_top = 0.41453
+anchor_right = 0.7174388
+anchor_bottom = 0.5304387
+offset_right = 79.11096
+offset_bottom = 12.3403015
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.876, 0.876)
 theme_override_font_sizes/font_size = 35
 text = "REBOOT"
 metadata/_edit_use_anchors_ = true
 
-[node name="Button2" type="Button" parent="." unique_id=376109762]
+[node name="Button2" type="Button" parent="Control" unique_id=376109762]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.29375
-anchor_top = 0.8111111
-anchor_right = 0.54375
-anchor_bottom = 0.90694445
-grow_vertical = 0
+anchor_left = 0.28146854
+anchor_top = 0.5608635
+anchor_right = 0.7185315
+anchor_bottom = 0.65669686
+offset_right = -6.1035156e-05
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxTexture_56v3a")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_o57t2")
@@ -154,4 +208,18 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_uq3qu")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_0p6qk")
 theme_override_styles/focus = SubResource("StyleBoxTexture_s4bmq")
 text = "MAIN MENU"
+metadata/_edit_use_anchors_ = true
+
+[node name="blur_vig" type="ColorRect" parent="." unique_id=1253015694]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0.00011382803, 0.00011382803, 0.00011382803, 1)
+material = SubResource("ShaderMaterial_8bugq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true

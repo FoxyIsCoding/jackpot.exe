@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://btlm4etestite"]
+
+[ext_resource type="Texture2D" uid="uid://dsumpvvj10s2c" path="res://assets/card_actions/trash/trash_close_00.png" id="1_mcymf"]
+[ext_resource type="Texture2D" uid="uid://cbumjup83prb6" path="res://assets/card_actions/trash/trash_open_00.png" id="1_t3sey"]
+[ext_resource type="Script" uid="uid://bw8vw73screu6" path="res://scripts/trash.gd" id="1_t6u0g"]
+[ext_resource type="Texture2D" uid="uid://ifpnv18bxwwj" path="res://assets/card_actions/trash/trash_open_01.png" id="2_ikjhx"]
+[ext_resource type="Texture2D" uid="uid://dtehyiwocdw6q" path="res://assets/card_actions/trash/trash_close_01.png" id="2_t6u0g"]
+[ext_resource type="Texture2D" uid="uid://b62lv4262ro3r" path="res://assets/card_actions/trash/trash_open_02.png" id="3_ne7pv"]
+[ext_resource type="Texture2D" uid="uid://cnvp707otmta" path="res://assets/card_actions/trash/trash_close_02.png" id="3_w7iph"]
+[ext_resource type="Texture2D" uid="uid://txjkxdh7144p" path="res://assets/card_actions/trash/trash_close_03.png" id="4_ledhc"]
+[ext_resource type="Texture2D" uid="uid://bphd4xdr0i47n" path="res://assets/card_actions/trash/trash_open_03.png" id="4_lk8fd"]
+[ext_resource type="Texture2D" uid="uid://dwm8wvyvk38x7" path="res://assets/card_actions/trash/trash_close_04.png" id="5_6tgs1"]
+[ext_resource type="Texture2D" uid="uid://cs5lierpv27v4" path="res://assets/card_actions/trash/trash_open_04.png" id="5_booj7"]
+[ext_resource type="Texture2D" uid="uid://7d2suh2pik2o" path="res://assets/card_actions/trash/trash_close_05.png" id="6_gest4"]
+[ext_resource type="Texture2D" uid="uid://jqnajh6gorv0" path="res://assets/card_actions/trash/trash_open_05.png" id="6_ph7hq"]
+[ext_resource type="Texture2D" uid="uid://ekoky70sugwt" path="res://assets/card_actions/trash/trash_close_06.png" id="7_3utk7"]
+[ext_resource type="Texture2D" uid="uid://bqxjanrt1yq52" path="res://assets/card_actions/trash/trash_open_idle_00.png" id="7_booj7"]
+[ext_resource type="Texture2D" uid="uid://dcxw320od1b06" path="res://assets/card_actions/trash/trash_open_idle_01.png" id="8_ph7hq"]
+[ext_resource type="Texture2D" uid="uid://d0e7qqaqtxlcg" path="res://assets/card_actions/trash/trash_open_idle_02.png" id="9_b7yf8"]
+[ext_resource type="Texture2D" uid="uid://5h6i7ydch44d" path="res://assets/card_actions/trash/trash_open_idle_03.png" id="10_dja3j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n4fwn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mcymf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_t6u0g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_w7iph")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ledhc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6tgs1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gest4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3utk7")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3utk7")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_t3sey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ikjhx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ne7pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lk8fd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_booj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ph7hq")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_booj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ph7hq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_b7yf8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_dja3j")
+}],
+"loop": 1,
+"name": &"open_idle",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xob2h"]
+radius = 63.0
+height = 186.0
+
+[node name="Trash" type="CharacterBody2D" unique_id=1305119493]
+scale = Vector2(0.5385206, 0.5385206)
+script = ExtResource("1_t6u0g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=602871523]
+sprite_frames = SubResource("SpriteFrames_n4fwn")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=731024661]
+position = Vector2(1, 60)
+shape = SubResource("CapsuleShape2D_xob2h")

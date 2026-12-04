@@ -41,7 +41,9 @@ extends Control
 @export var zoom_smoothing: float = 8.0
 
 
-
+@export_category("actions")
+@export var trash_scene: PackedScene
+@export var place_slow := 0.03
 
 # --------------------------------------------------------------------------------------------
 
@@ -79,6 +81,9 @@ const CARD_POOL := [
 	Hand.CardType.FLOPPY_SAVE,
 ]
 
+var placing_trash := false
+var trash_ghost: Node2D = null
+
 # --------------------------------------------------------------------------------------------
 
 func _ready() -> void:
@@ -88,8 +93,11 @@ func _ready() -> void:
 	progress_bar.max_value = 100.0
 	progress_bar.value = 0.0
 	
+	Virus.global_speed = 1
 	$Slot.spin_started.connect(_on_spin_started)
 	$Slot.spin_finished.connect(_on_spin_finished)
+	
+	$hud.card_selected.connect(_on_card_selected)
 	Audio.transition_music("res://assets/sounds/music/credits.ogg", 0.5)
 	zoom(-0.1)
 
@@ -98,6 +106,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if game_ended:
 		return
+	if placing_trash and is_instance_valid(trash_ghost):
+		trash_ghost.global_position = get_global_mouse_position()
 	
 	time_survived += delta
 	
@@ -122,6 +132,18 @@ func _process(delta: float) -> void:
 # --------------------------------------------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
+	if placing_trash:
+		if event is InputEventMouseButton and event.pressed:
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				_place_trash()
+			elif event.button_index == MOUSE_BUTTON_RIGHT:
+				_cancel_trash()
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("ui_cancel"):
+			_cancel_trash()
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		var pos := get_global_mouse_position()
 		var best: Node2D = null
@@ -205,6 +227,8 @@ func _random_edge_point() -> Vector2:
 
 
 func _on_icon_opened(app_name: String) -> void:
+	if placing_trash:
+		return
 	if open_windows.has(app_name) and is_instance_valid(open_windows[app_name]):
 		var existing: AppWindow = open_windows[app_name]
 		existing.show()
@@ -264,6 +288,7 @@ func _close_window(app_name: String) -> void:
 
 
 func trigger_end() -> void:
+	Virus.global_speed = 1
 	if game_ended:
 		return
 	game_ended = true
@@ -335,3 +360,41 @@ func announce_wave(wave: int) -> void:
 	tween.tween_property($AnimatedSprite2D, "modulate:a", 0.0, 0.5)
 	await tween.finished
 	$AnimatedSprite2D.visible = false
+
+
+func _on_card_selected(card_type: int) -> void:
+	if not infected or game_ended:
+		return
+	match card_type:
+		Hand.CardType.RECYCLE_BIN:
+			start_trash_placement()
+
+func start_trash_placement() -> void:
+	if placing_trash or game_ended:
+		return
+	placing_trash = true
+	Virus.global_speed = place_slow
+	zoom(-0.1)
+	trash_ghost = trash_scene.instantiate()
+	trash_ghost.modulate.a = 0.5
+	trash_ghost.z_index = 100
+	add_child(trash_ghost)
+	trash_ghost.global_position = get_global_mouse_position()
+
+func _place_trash() -> void:
+	placing_trash = false
+	Virus.global_speed = 1.0
+	trash_ghost.modulate.a = 1.0
+	trash_ghost.start_suction(5.0)
+	zoom(1.0 - target_zoom)
+	trash_ghost = null
+	$hud.consume_selected_card()
+
+func _cancel_trash() -> void:
+	zoom(1.0 - target_zoom)
+	placing_trash = false
+	Virus.global_speed = 1.0
+	if is_instance_valid(trash_ghost):
+		trash_ghost.queue_free()
+	trash_ghost = null
+	$hud.deselect_card()

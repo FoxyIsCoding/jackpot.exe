@@ -91,7 +91,7 @@ func _start_cooldown() -> void:
 	
 	if cooldown_material:
 		cooldown_material.set_shader_parameter("progress", 0.0)
-		cooldown_material.set_shader_parameter("bg_overlay_strength", 0.427)
+		cooldown_material.set_shader_parameter("bg_overlay_strength", 0.4)
 
 
 func _update_hover() -> void:

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://uwyfpfod3x3e" path="res://scenes/game_over.tscn" id="7_85g3d"]
 [ext_resource type="PackedScene" uid="uid://bdpirqj81bles" path="res://scenes/apps/StartMenu.tscn" id="7_choun"]
 [ext_resource type="Theme" uid="uid://dj5sr3g8nnhe6" path="res://assets/ui/theme/game_theme.tres" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://btlm4etestite" path="res://scenes/actions/trash.tscn" id="11_p4yxi"]
 [ext_resource type="PackedScene" uid="uid://da0pa371n2rx8" path="res://scenes/cardhud.tscn" id="11_ya4ey"]
 [ext_resource type="Shader" uid="uid://dd5w3rt35mnv8" path="res://shaders/vhs.gdshader" id="13_trceg"]
 [ext_resource type="PackedScene" uid="uid://g7v36cqxrpbh" path="res://scenes/pause_menu.tscn" id="14_a8y0u"]
@@ -1655,6 +1656,8 @@ notepad_page_scene = ExtResource("6_tipki")
 start_menu_scene = ExtResource("7_choun")
 game_over_scene = ExtResource("7_85g3d")
 pause_menu_scene = ExtResource("14_a8y0u")
+trash_scene = ExtResource("11_p4yxi")
+place_slow = 0.3
 metadata/_edit_use_anchors_ = true
 
 [node name="wallpaper" type="ColorRect" parent="." unique_id=1825953553]

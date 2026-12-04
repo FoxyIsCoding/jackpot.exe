@@ -394,3 +394,31 @@ func _on_card_clicked(card: Card) -> void:
 	selected_card.set_selected(true)
 
 	card_selected.emit(selected_card_type)
+
+func consume_selected_card() -> void:
+	var card := selected_card
+	if not is_instance_valid(card):
+		return
+	selected_card = null
+	selected_card_type = -1
+	_kill_card_tween(card)
+	card.process_mode = Node.PROCESS_MODE_DISABLED
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(card, "position:y", card.position.y - 120, 0.25)
+	tween.tween_property(card, "modulate:a", 0.0, 0.25)
+	tween.chain().tween_callback(func():
+		_card_tweens.erase(card)
+		if is_instance_valid(card):
+			card.queue_free()
+		update_hand_layout()
+	)
+	_card_tweens[card] = tween
+
+
+func deselect_card() -> void:
+	if is_instance_valid(selected_card):
+		selected_card.set_selected(false)
+	selected_card = null
+	selected_card_type = -1

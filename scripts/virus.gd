@@ -1,3 +1,4 @@
+class_name Virus
 extends Node2D
 
 signal died
@@ -20,6 +21,7 @@ var target: Control = null
 var retarget_time := 0.0
 var wander_point := Vector2.ZERO
 
+static var global_speed := 1.0
 
 func _ready() -> void:
 	add_to_group("viruses")
@@ -68,8 +70,10 @@ func _die() -> void:
 
 
 func _process(delta: float) -> void:
+	sprite.speed_scale = global_speed
 	if dead:
 		return
+	delta *= global_speed
 	if hurt_timer > 0.0:
 		hurt_timer -= delta
 		return
@@ -157,3 +161,14 @@ func _find_nearest_icon() -> Control:
 			best_dist = d
 			best = icon
 	return best
+
+func suck_into(target_pos: Vector2) -> void:
+	if dead:
+		return
+	dead = true
+	remove_from_group("viruses")
+	died.emit()
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(self, "global_position", target_pos, 0.2)
+	tw.tween_property(self, "scale", Vector2.ZERO, 0.2)
+	tw.chain().tween_callback(queue_free)
